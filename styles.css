@@ -1,0 +1,949 @@
+/* ==========================================================================
+   CEG-Dividends — Cream-White Editorial Motion Experience
+   No Cyberpunk, No Neon, Zero Emoji, Mobile-First Responsive
+   ========================================================================== */
+
+:root {
+  --bg-cream: #FAF5EB;
+  --bg-cream-light: #FFFDF8;
+  --bg-cream-deep: #F0E6D3;
+  --ink-primary: #221D1A;
+  --ink-secondary: #5C524A;
+  --ink-muted: #9D948B;
+  --crimson: #C62127;
+  --crimson-dark: #9B161C;
+  --gold: #D3A04A;
+  --gold-soft: #F3D99B;
+  --cash-green: #2E7E4F;
+  --cash-green-light: #52B174;
+  --font-sans: 'Google Sans', 'Product Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif TC', 'Songti TC', Georgia, serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Cream-white paper backdrop with gentle warm radial light */
+.bg-paper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 38%, var(--bg-cream-light) 0%, var(--bg-cream) 62%, var(--bg-cream-deep) 100%);
+  pointer-events: none;
+}
+
+.bg-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: radial-gradient(#5A4A38 0.65px, transparent 0.65px);
+  background-size: 18px 18px;
+}
+
+/* Warm editorial rotating sunburst for finale */
+.finale-sunburst {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 190vmax;
+  height: 190vmax;
+  transform: translate(-50%, -50%) scale(0.6);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(211, 160, 74, 0.11) 0deg 10deg,
+    rgba(250, 245, 235, 0) 10deg 20deg
+  );
+  transition: opacity 0.9s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.finale-sunburst.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: spinSlow 28s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Fullscreen Canvas */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Top-right minimalist controls */
+.top-controls {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(92, 82, 74, 0.16);
+  background: rgba(255, 253, 248, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(34, 29, 26, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ctrl-btn:hover {
+  background: #FFFFFF;
+  transform: scale(1.06);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.94);
+}
+
+/* Stage & Scenes */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.65s ease;
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* ==========================================================================
+   SCENE 1, 2, 3: Chibi Red Envelope + Evergrande Logo + Headline
+   ========================================================================== */
+
+.envelope-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  z-index: 12;
+  will-change: transform, opacity;
+}
+
+/* Drop from sky animation */
+.envelope-wrap.drop-in {
+  animation: envDropSky 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes envDropSky {
+  0% {
+    transform: translateY(-115vh) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  58% {
+    transform: translateY(18px) scaleX(1.08) scaleY(0.91) rotate(2deg);
+    opacity: 1;
+  }
+  74% {
+    transform: translateY(-14px) scaleX(0.95) scaleY(1.05) rotate(-1.5deg);
+    opacity: 1;
+  }
+  88% {
+    transform: translateY(5px) scaleX(1.02) scaleY(0.98) rotate(0.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.envelope-wrap.idle-float .chibi-envelope {
+  animation: envFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes envFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.8deg); }
+}
+
+.envelope-wrap.pressed .chibi-envelope {
+  animation: none;
+  transform: scale(0.88);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.envelope-wrap.exit-down {
+  transform: translateY(68vh) scale(0.82);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.55, 0.05, 0.68, 0.53), opacity 0.7s ease;
+}
+
+.envelope-shadow {
+  position: absolute;
+  bottom: 44px;
+  width: clamp(140px, 38vw, 190px);
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(72, 42, 24, 0.22) 0%, rgba(72, 42, 24, 0) 72%);
+  filter: blur(4px);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.chibi-envelope {
+  position: relative;
+  width: clamp(185px, 50vw, 248px);
+  aspect-ratio: 260 / 310;
+  perspective: 900px;
+  filter: drop-shadow(0 18px 28px rgba(155, 22, 28, 0.22));
+  will-change: transform;
+}
+
+.env-back {
+  position: absolute;
+  top: 11%;
+  left: 5.4%;
+  width: 89.2%;
+  height: 85%;
+  border-radius: 17%;
+  background: linear-gradient(180deg, #8F151A 0%, #6D0E12 100%);
+  z-index: 1;
+}
+
+.env-inner-glow {
+  position: absolute;
+  top: 13%;
+  left: 10%;
+  width: 80%;
+  height: 55%;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFF5D4 0%, #F4CE7C 100%);
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.chibi-envelope.opened .env-inner-glow {
+  opacity: 1;
+  transform: translateY(-10px);
+}
+
+.env-body-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  display: block;
+}
+
+.env-flap-hinge {
+  position: absolute;
+  top: 10.5%;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  transform-origin: 50% 6%;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.chibi-envelope.opened .env-flap-hinge {
+  transform: rotateX(162deg);
+  z-index: 1;
+}
+
+.env-flap-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(90, 10, 14, 0.24));
+}
+
+.env-sheen {
+  position: absolute;
+  inset: 11% 6% 4% 6%;
+  border-radius: 16%;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.env-sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 60%;
+  height: 150%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 248, 224, 0.38) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  animation: sheenSweep 3.2s ease-in-out infinite;
+}
+
+@keyframes sheenSweep {
+  0%, 45% { left: -130%; }
+  80%, 100% { left: 160%; }
+}
+
+/* Tap prompt below red envelope */
+.tap-prompt {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1.5px solid rgba(198, 33, 39, 0.28);
+  box-shadow: 0 8px 22px rgba(155, 22, 28, 0.1);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.tap-prompt.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tap-ring {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--crimson);
+}
+
+.tap-ring::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--crimson);
+  animation: pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.5); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.tap-label {
+  font-size: clamp(14px, 3.8vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--crimson-dark);
+}
+
+/* Brand Reveal (Evergrande Logo + Bold Google Sans Headline) */
+.brand-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  pointer-events: none;
+  z-index: 14;
+  will-change: transform, opacity;
+}
+
+.brand-halo {
+  position: absolute;
+  width: clamp(220px, 60vw, 420px);
+  height: clamp(220px, 60vw, 420px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 217, 155, 0.55) 0%, rgba(243, 217, 155, 0) 70%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-reveal.logo-out .brand-halo {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.evergrande-logo {
+  position: relative;
+  width: clamp(220px, 68vw, 460px);
+  height: auto;
+  opacity: 0;
+  transform: translateY(72px) scale(0.32);
+  filter: drop-shadow(0 12px 24px rgba(34, 29, 26, 0.1));
+  transition: transform 0.95s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.55s ease;
+}
+
+.brand-reveal.logo-out .evergrande-logo {
+  opacity: 1;
+  transform: translateY(-18px) scale(1);
+}
+
+.intro-headline {
+  position: relative;
+  margin-top: clamp(20px, 4.5vh, 38px);
+  max-width: min(92vw, 760px);
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(24px, 6.2vw, 52px);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  opacity: 0;
+  transform: translateY(28px) scale(0.95);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.brand-reveal.headline-in .intro-headline {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.brand-reveal.fly-up {
+  transform: translateY(-108vh);
+  opacity: 0;
+  transition: transform 0.95s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.7s ease;
+}
+
+/* ==========================================================================
+   SCENE 4: Real Evergrande HQ Aerial Photo
+   ========================================================================== */
+
+#scene-hq {
+  z-index: 8;
+}
+
+.hq-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1B2838;
+}
+
+.hq-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  transform: scale(1.0);
+  will-change: transform;
+}
+
+#scene-hq.active .hq-photo {
+  animation: kenBurnsMajestic 5.4s ease-out forwards;
+}
+
+@keyframes kenBurnsMajestic {
+  0% { transform: scale(1.02) translateY(1%); }
+  100% { transform: scale(1.13) translateY(-1.5%); }
+}
+
+.hq-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 248, 232, 0.04) 20%, rgba(16, 24, 34, 0.34) 100%),
+    linear-gradient(180deg, rgba(16, 24, 34, 0.2) 0%, transparent 28%, transparent 72%, rgba(16, 24, 34, 0.32) 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SCENE 5: Quote Assembling from All Directions + Attribution
+   ========================================================================== */
+
+.quote-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(20px, 6vw, 48px);
+  max-width: min(94vw, 820px);
+  text-align: center;
+  will-change: transform, opacity;
+  transition: transform 1.05s cubic-bezier(0.55, 0.05, 0.35, 1), opacity 0.85s ease;
+}
+
+.quote-stage.shrink-up {
+  transform: translateY(-38vh) scale(0.14);
+  opacity: 0;
+}
+
+.quote-attribution {
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 3.4vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  margin-bottom: clamp(16px, 3vh, 26px);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(211, 160, 74, 0.14);
+  border: 1px solid rgba(211, 160, 74, 0.32);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quote-attribution.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(24px, 6.2vw, 46px);
+  line-height: 1.55;
+  color: var(--ink-primary);
+  letter-spacing: 0.04em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.quote-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+}
+
+.quote-char.in-place {
+  transform: translate(0, 0) rotate(0deg) scale(1) !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   SCENE 6: Top Cash Stack + Dozens of Houses
+   ========================================================================== */
+
+#scene-houses {
+  justify-content: space-between;
+  padding: max(36px, env(safe-area-inset-top) + 24px) clamp(14px, 4vw, 48px) max(26px, env(safe-area-inset-bottom) + 18px);
+}
+
+.cash-stack-wrap {
+  width: clamp(120px, 30vw, 168px);
+  margin-top: 4px;
+  opacity: 0;
+  transform: scale(0.35) translateY(-20px);
+  filter: drop-shadow(0 12px 20px rgba(34, 96, 58, 0.24));
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.55s ease;
+  z-index: 14;
+}
+
+.cash-stack-wrap.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.cash-stack-wrap.pulse {
+  animation: stackBounce 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes stackBounce {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.cash-stack-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.houses-grid {
+  width: 100%;
+  max-width: 880px;
+  margin-top: auto;
+  margin-bottom: clamp(8px, 3vh, 28px);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(10px, 2.2vw, 22px) clamp(8px, 2vw, 18px);
+  align-items: end;
+  justify-items: center;
+}
+
+@media (min-width: 720px) {
+  .houses-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+.house-item {
+  position: relative;
+  width: clamp(42px, 12vw, 74px);
+  aspect-ratio: 64 / 58;
+  opacity: 0;
+  transform: translateY(24px) scale(0.6);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+}
+
+.house-item.pop-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.house-item.received {
+  animation: houseReceive 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes houseReceive {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14) translateY(-4px); }
+  100% { transform: scale(1); }
+}
+
+.house-item svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 5px 8px rgba(45, 36, 28, 0.1));
+}
+
+/* ==========================================================================
+   SCENE 7 & 8: Math Formula + Result Surge + Second Envelope
+   ========================================================================== */
+
+#scene-math {
+  padding: 20px;
+}
+
+.math-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: transform, opacity;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+.math-block.nudge-up {
+  transform: translateY(-28px);
+}
+
+.math-block.fly-away {
+  transform: translateY(-105vh);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.55, 0.05, 0.68, 0.25), opacity 0.65s ease;
+}
+
+.math-subtitle {
+  font-size: clamp(14px, 3.8vw, 21px);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  letter-spacing: 0.08em;
+  margin-bottom: clamp(10px, 2vh, 16px);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.math-subtitle.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.math-numerator-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.math-numerator-row.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.math-numerator {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(24px, 6.8vw, 62px);
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.math-tiny-debt {
+  font-size: clamp(10px, 2.2vw, 13px);
+  font-weight: 500;
+  color: #ABA49C;
+  letter-spacing: 0.04em;
+  margin-left: 3px;
+  align-self: flex-end;
+  padding-bottom: clamp(3px, 0.8vw, 8px);
+}
+
+.math-operator {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(26px, 6vw, 44px);
+  color: var(--crimson);
+  line-height: 1.15;
+  margin: clamp(4px, 1vh, 8px) 0;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.math-operator.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.math-denominator {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(22px, 5.8vw, 46px);
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.math-denominator.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Result number */
+.math-result-wrap {
+  position: relative;
+  margin-top: clamp(-14px, -1vh, 4px);
+  z-index: 16;
+  opacity: 0;
+  transform: scale(0.8);
+  will-change: transform, opacity;
+  transition: opacity 0.45s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.math-result-wrap.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.math-result-wrap.center-solo {
+  transform: translateY(-14vh) scale(1.12);
+}
+
+.math-result-wrap.dive-in {
+  transform: translateY(4vh) scale(0.18);
+  opacity: 0;
+  transition: transform 0.72s cubic-bezier(0.55, 0.05, 0.68, 0.19), opacity 0.55s ease 0.15s;
+}
+
+.math-result {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(46px, 13vw, 96px);
+  letter-spacing: -0.025em;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 6px 24px rgba(198, 33, 39, 0.14);
+}
+
+.math-result.pop-punch {
+  animation: resultPunch 0.58s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+@keyframes resultPunch {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.32); }
+  72% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Second Red Envelope */
+.envelope-2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 90vh) scale(0.85);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 14;
+  transition: transform 0.95s cubic-bezier(0.22, 1.1, 0.36, 1), opacity 0.6s ease;
+}
+
+.envelope-2.rise-in {
+  transform: translate(-50%, -48%) scale(1);
+  opacity: 1;
+}
+
+.envelope-2.ready-claim {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.envelope-2.burst-out {
+  transform: translate(-50%, -48%) scale(1.38);
+  opacity: 0;
+  transition: transform 0.42s cubic-bezier(0.55, 0.05, 0.68, 0.53), opacity 0.35s ease;
+}
+
+/* ==========================================================================
+   SCENE 9: Finale Celebration + Cutout Swaying with Music Beat
+   ========================================================================== */
+
+#scene-finale {
+  justify-content: space-between;
+  padding-top: max(46px, env(safe-area-inset-top) + 34px);
+  padding-bottom: 0;
+  z-index: 12;
+}
+
+.finale-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  z-index: 16;
+  opacity: 0;
+  transform: translateY(-28px) scale(0.92);
+  transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+#scene-finale.active .finale-header {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.finale-badge {
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--crimson-dark);
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(198, 33, 39, 0.09);
+  border: 1px solid rgba(198, 33, 39, 0.22);
+  margin-bottom: 12px;
+}
+
+.finale-title {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(26px, 7.2vw, 48px);
+  color: var(--ink-primary);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.finale-amount {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(46px, 13.5vw, 94px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--crimson);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 8px 26px rgba(198, 33, 39, 0.16);
+}
+
+.finale-character-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 12px;
+  z-index: 14;
+}
+
+.character-floor-glow {
+  position: absolute;
+  bottom: -24px;
+  width: clamp(240px, 72vw, 440px);
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(211, 160, 74, 0.34) 0%, rgba(211, 160, 74, 0) 72%);
+  pointer-events: none;
+}
+
+.xu-cutout {
+  position: relative;
+  max-height: min(56dvh, 520px);
+  max-width: 88vw;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transform-origin: 50% 96%;
+  transform: translateY(110%);
+  opacity: 0;
+  filter: drop-shadow(0 18px 28px rgba(34, 29, 26, 0.18));
+  will-change: transform, opacity;
+  transition: opacity 0.6s ease;
+}
+
+.xu-cutout.entered {
+  opacity: 1;
+}
+
+/* Reduced motion accessibility fallback */
+@media (prefers-reduced-motion: reduce) {
+  .finale-sunburst.active { animation: none; }
+  .env-sheen::after { animation: none; }
+}
